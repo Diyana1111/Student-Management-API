@@ -1,0 +1,15 @@
+{
+  "name": "student-management-api",
+  "version": "1.0.0",
+  "description": "Backend API project for student management system",
+  "license": "ISC",
+  "author": "Diyana Jayasekara",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^5.2.1"
+  }
+}
