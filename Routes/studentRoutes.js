@@ -12,6 +12,12 @@ studentRouter.post('/', (req, res) => {
 
     const newStudent = req.body
 
+    if (!newStudent.name || !newStudent.age || !newStudent.course) {
+        return res.status(400).json({
+            message: "All fields are required"
+        })
+    }
+
     students.push(newStudent)
 
     res.status(201).json({
