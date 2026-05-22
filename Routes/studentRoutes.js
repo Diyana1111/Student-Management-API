@@ -43,3 +43,25 @@ studentRouter.post('/', (req, res) => {
     })
 
 })
+
+studentRouter.delete('/:id', (req, res) => {
+
+    const studentId = Number(req.params.id)
+
+    const studentIndex = students.findIndex(
+        student => student.id === studentId
+    )
+
+    if (studentIndex === -1) {
+        return res.status(404).json({
+            message: "Student not found"
+        })
+    }
+
+    students.splice(studentIndex, 1)
+
+    res.json({
+        message: "Student deleted successfully"
+    })
+
+})
