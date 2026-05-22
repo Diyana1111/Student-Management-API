@@ -65,3 +65,36 @@ studentRouter.delete('/:id', (req, res) => {
     })
 
 })
+
+studentRouter.put('/:id', (req, res) => {
+
+    const studentId = Number(req.params.id)
+
+    const updatedData = req.body
+
+    const foundStudent = students.find(
+        student => student.id === studentId
+    )
+
+    if (!foundStudent) {
+        return res.status(404).json({
+            message: "Student not found"
+        })
+    }
+
+    if (!updatedData.name || !updatedData.age || !updatedData.course) {
+        return res.status(400).json({
+            message: "All fields are required"
+        })
+    }
+
+    foundStudent.name = updatedData.name
+    foundStudent.age = updatedData.age
+    foundStudent.course = updatedData.course
+
+    res.json({
+        message: "Student updated successfully",
+        student: foundStudent
+    })
+
+})
