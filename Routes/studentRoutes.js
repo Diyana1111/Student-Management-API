@@ -1,10 +1,9 @@
 import express from 'express'
+import { students } from '.data/data.js'
 
 export const studentRouter = express.Router()
 
 
 studentRouter.get('/', (req, res) => {
-    res.json({
-        message: "Student API is working successfully"
-    })
+    res.json(students)
 })
